@@ -1,0 +1,84 @@
+{
+ "id": "zte_h168n",
+ "vendor": "ZTE",
+ "family": "ZTE_OLD",
+ "model": "ZXHN H168N",
+ "match_from_firmware": true,
+ "actions_unproven": true,
+ "note": "match conditions come from a firmware dump where match_from_firmware is true; the operation steps are written but not yet run on that hardware, so the app uses them only after its own code fails",
+ "match": [
+  {
+   "htmlContains": "MacFilter_lua.lua"
+  }
+ ],
+ "actions": {
+  "login": [
+   {
+    "op": "navigate",
+    "url": "/"
+   },
+   {
+    "op": "wait_selector",
+    "selector": "input[type=\"password\"]",
+    "timeoutMs": 10000
+   },
+   {
+    "op": "fill",
+    "selector": "input[type=\"password\"]",
+    "value": "$pass"
+   },
+   {
+    "op": "click",
+    "selector": "input[type=\"submit\"],button[type=\"submit\"],button",
+    "timeoutMs": 10000
+   },
+   {
+    "op": "wait_selector",
+    "selector": "input[type=\"password\"]",
+    "timeoutMs": 12000
+   },
+   {
+    "op": "assert_not_exists",
+    "selector": "input[type=\"password\"]"
+   },
+   {
+    "op": "eval_js",
+    "js": "(function(){var a=document.querySelectorAll('a,button,input');for(var i=0;i<a.length;i++){var t=((a[i].href||'')+' '+(a[i].value||'')+' '+(a[i].innerText||'')).toLowerCase();if(/logout|logoff|signout/.test(t)){try{a[i].click();}catch(e){}return;}}try{location.href='/';}catch(e){}})();",
+    "timeoutMs": 4000
+   }
+  ],
+  "block_mac": [
+   {
+    "op": "navigate",
+    "url": "/getpage.gch?pid=1002&nextpage=net_adv_mac_filter_t.gch"
+   },
+   {
+    "op": "wait_selector",
+    "selector": "input[name*=\"SrcMacAddr\"],#SrcMacAddr",
+    "timeoutMs": 8000
+   },
+   {
+    "op": "fill",
+    "selector": "input[name*=\"SrcMacAddr\"],#SrcMacAddr",
+    "value": "$mac"
+   },
+   {
+    "op": "click",
+    "selector": "input[type=\"submit\"],button",
+    "timeoutMs": 8000
+   },
+   {
+    "op": "eval_js",
+    "js": "(function(){var a=document.querySelectorAll('a,button,input');for(var i=0;i<a.length;i++){var t=((a[i].href||'')+' '+(a[i].value||'')+' '+(a[i].innerText||'')).toLowerCase();if(/logout|logoff|signout/.test(t)){try{a[i].click();}catch(e){}return;}}try{location.href='/';}catch(e){}})();",
+    "timeoutMs": 4000
+   }
+  ],
+  "logout": [
+   {
+    "op": "eval_js",
+    "js": "(function(){var a=document.querySelectorAll('a,button,input');for(var i=0;i<a.length;i++){var t=((a[i].href||'')+' '+(a[i].value||'')+' '+(a[i].innerText||'')).toLowerCase();if(/logout|logoff|signout/.test(t)){try{a[i].click();}catch(e){}return;}}try{location.href='/';}catch(e){}})();",
+    "timeoutMs": 4000
+   }
+  ]
+ }
+}
